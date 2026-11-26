@@ -1,0 +1,87 @@
+@import 'tailwindcss';
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+
+@layer components {
+    .form-field {
+         @apply block w-full rounded-lg border border-gray-300 bg-gray-50
+           px-3 py-2.5 text-sm text-gray-900 placeholder-gray-400
+           focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-100;
+    }
+
+    .label-class{
+        @apply block mb-2 text-sm font-medium text-gray-900
+    }
+
+    .save-button{
+        @apply 
+        rounded-lg bg-indigo-400 px-4 py-2.5 
+        text-sm font-medium text-white shadow-sm 
+        hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-blue-300
+    }
+    
+    .cancel-button{
+        @apply
+        rounded-lg border border-gray-300 bg-gray-100 px-4 py-2.5 
+        text-sm font-medium text-gray-600 shadow-sm 
+        hover:bg-gray-200 hover:text-gray-900 focus:outline-none focus:ring-4 focus:ring-gray-200
+    }
+}
+
+/* ===== Sidebar ===== */
+@media (max-width: 639.98px) {
+    #logo-sidebar.is-open {
+        --tw-translate-x: 0;
+        translate: 0 0;
+    }
+}
+
+@media (min-width: 640px) {
+    #logo-sidebar.is-collapsed {
+        width: 5rem;
+    }
+
+    #logo-sidebar.is-collapsed .sidebar-logo,
+    #logo-sidebar.is-collapsed .sidebar-label,
+    #logo-sidebar.is-collapsed .sidebar-extra {
+        display: none;
+    }
+
+    #logo-sidebar.is-collapsed .sidebar-header {
+        justify-content: center;
+    }
+
+    #logo-sidebar.is-collapsed ul a {
+        justify-content: center;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    #logo-sidebar.is-collapsed .chevron-icon {
+        transform: rotate(180deg);
+    }
+}
+
+/* ===== Layout konten utama ===== */
+.app-main {
+    margin-left: 0;
+    transition: margin-left 300ms;
+}
+
+@media (min-width: 640px) {
+    .app-main {
+        margin-left: 16rem;
+    }
+
+    body.sidebar-collapsed .app-main {
+        margin-left: 5rem;
+    }
+}
